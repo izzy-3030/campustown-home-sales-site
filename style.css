@@ -825,3 +825,6 @@ h1 {
   background: var(--accent);
   color: var(--card);
 }
+
+#explore > h1 { text-wrap: balance; }
+@media (max-width: 380px) { .brand { font-size: 18px; } }
