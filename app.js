@@ -58,6 +58,11 @@ const titles=['City sale prices','Mean versus median','City rankings by mean pri
 function answer(i,p,axis,h){
  put('a'+i,'<p>'+p+'</p><h3>'+axis+'</h3>'+h)
 }
+const icons=['M3 10L12 3l9 7v11H3z M9 21v-8h6v8','M4 20V11h3v9z M11 20V4h3v16z M18 20V8h3v12z','M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2','M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0']
+function icon(i){
+let color=['#6650d9','#078677','#c57418','#4378d7'][i]
+return '<svg viewBox="0 0 24 24" style="background:'+color+'18;color:'+color+'" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="'+icons[i]+'"/></svg>'
+}
 function start(rows){
  const all=rows.map(r=>({c:r.city+', '+r.state,u:r.university,p:+r.sale_price,y:r.sale_date.slice(0,4),m:+r.sale_date.slice(5,7),b:+r.beds,d:r.contract_date&&r.list_date?(Date.parse(r.contract_date)-Date.parse(r.list_date))/86400000:null,t:+r.tax_annual_amount,l:+r.miles_to_campus,h:r.has_basement||'unknown'}))
  const data=all.filter(r=>r.p>=10000&&r.p<=5000000)
@@ -131,7 +136,7 @@ function start(rows){
  for(let j of [0,1])$('slider'+j).value=read('dist'+j,j?limit:0)
  const [u,y,b,h]=['area','year','beds','feature'].map(val),lo=read('min',0),hi=read('max',Infinity),near=read('dist0',0),far=read('dist1',limit)
  let g=data.filter(r=>(!u||r.u===u)&&(!y||y===r.y)&&(!b||r.b===+b)&&(!h||r.h===h)&&r.p>=lo&&r.p<=hi&&r.l>=near&&r.l<=far)
- put('stats',[['Median sale price',usd(med(g))],['Total sales',num(g.length)],['Median days on market',num(med(g,'d'))],['Median distance',num(med(g,'l'))+' mi']].map(([s,n])=>'<section><small>'+s+'</small><strong>'+n+'</strong></section>').join(''))
+ put('stats',[['Median sale price',usd(med(g))],['Total sales',num(g.length)],['Median days on market',num(med(g,'d'))],['Median distance',num(med(g,'l'))+' mi']].map(([s,n],i)=>'<section>'+icon(i)+'<small>'+s+'</small><strong>'+n+'</strong></section>').join(''))
  document.querySelectorAll('#map button').forEach(el=>el.setAttribute('aria-pressed',el.dataset.u===u))
  put('selected',u||'All campus areas')
  let list=city(g).filter(x=>x.n).sort(desc)
