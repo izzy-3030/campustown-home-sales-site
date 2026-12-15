@@ -50,6 +50,10 @@ const names=a=>a.map(x=>x.name).join(' · '),best=(a,f,low=false)=>{
  let b=extremes(a,low)
  return b.length?'<strong>'+names(b)+'</strong> ('+f(b[0].v)+')':'No matching sales'
 }
+function columns(a,top,months=false){
+ const max=Math.max(1,...a.map(x=>x.v))
+ return '<div class="columns '+(months?'months':'hist')+'">'+a.map((x,i)=>'<div class="'+(top.includes(x)?'win':'')+'"><div><i style="height:'+100*x.v/max+'%"><b>'+num(x.v)+'</b></i></div><small>'+(months?x.name.slice(0,3):2*i+'–<'+(2*i+2))+'</small></div>').join('')+'</div>'
+}
 function bars(a,f,top=extremes(a),extra=()=>'',type=''){
  let max=Math.max(1,...a.map(x=>Math.abs(x.v)))
  return a.map(x=>'<div class="row '+type+(top.includes(x)?' win':'')+'"><span>'+x.name+'</span><div class="track"><i style="width:'+100*Math.abs(x.v)/max+'%"></i></div><b>'+f(x.v)+'</b>'+extra(x)+'</div>').join('')
@@ -104,12 +108,12 @@ function start(rows){
  let subset=all.filter(r=>r.c===val('place')&&r.y===val('when'))
  let months='January February March April May June July August September October November December'.split(' ').map((name,j)=>({name,v:subset.filter(r=>r.m===j+1).length}))
  let peaks=extremes(months)
- answer(9,subset.length?'Most sales: '+best(months,num)+' sales.':'No sales recorded in this year. All months have zero sales.','Closing month · sale count, all prices',bars(months,num,peaks))
+ answer(9,subset.length?'Most sales: '+best(months,num)+' sales.':'No sales recorded in this year. All months have zero sales.','Closing month · sale count, all prices',columns(months,peaks,true))
  }else{
  let matches=data.filter(r=>r.u===val('school')&&r.p<=read('budget',Infinity)&&r.b>=read('least',0))
  let m=med(matches,'l')
  let bins=Array.from({length:8},(_,j)=>({name:2*j+' to <'+(2*j+2)+' mi',v:matches.filter(r=>Math.floor(r.l/2)===j).length}))
- answer(10,matches.length?'<strong>'+num(matches.length)+' sales</strong> meet the criteria. Median distance is <strong>'+num(m)+' miles</strong>.':'No sales match. Try increasing the budget.','Distance to campus · sales per two-mile interval',bars(bins,num,[bins[Math.floor(m/2)]])+(m==null?'':'<small>Highlighted interval contains the median of '+num(m)+' miles.</small>'))
+ answer(10,matches.length?'<strong>'+num(matches.length)+' sales</strong> meet the criteria. Median distance is <strong>'+num(m)+' miles</strong>.':'No sales match. Try increasing the budget.','Distance (miles) · sales per two-mile interval',columns(bins,m==null?[]:[bins[Math.floor(m/2)]])+(m==null?'':'<small>Highlighted interval contains the median of '+num(m)+' miles.</small>'))
  }}
  for(let i=7;i<=10;i++){dynamic(i);$('f'+i).oninput=()=>dynamic(i)}
  let scopedW=scoped.find(x=>x.name===w.name)
@@ -136,9 +140,13 @@ function start(rows){
  for(let j of [0,1])$('slider'+j).value=read('dist'+j,j?limit:0)
  const [u,y,b,h]=['area','year','beds','feature'].map(val),lo=read('min',0),hi=read('max',Infinity),near=read('dist0',0),far=read('dist1',limit)
  let g=data.filter(r=>(!u||r.u===u)&&(!y||y===r.y)&&(!b||r.b===+b)&&(!h||r.h===h)&&r.p>=lo&&r.p<=hi&&r.l>=near&&r.l<=far)
- put('stats',[['Median sale price',usd(med(g))],['Total sales',num(g.length)],['Median days on market',num(med(g,'d'))],['Median distance',num(med(g,'l'))+' mi']].map(([s,n],i)=>'<section>'+icon(i)+'<small>'+s+'</small><strong>'+n+'</strong></section>').join(''))
+ put('stats',[['Median sale price',usd(med(g))],['Total sales',num(g.length)],['Median days on market',num(med(g,'d'))],['Median distance',g.length?num(med(g,'l'))+' mi':'—']].map(([s,n],i)=>'<section>'+icon(i)+'<small>'+s+'</small><strong>'+n+'</strong></section>').join(''))
  document.querySelectorAll('#map button').forEach(el=>el.setAttribute('aria-pressed',el.dataset.u===u))
  put('selected',u||'All campus areas')
+ for(let marker of document.querySelectorAll('#map button')){
+ marker.onmouseenter=marker.onfocus=()=>put('selected',marker.dataset.u)
+ marker.onmouseleave=marker.onblur=()=>put('selected',u||'All campus areas')
+ }
  let list=city(g).filter(x=>x.n).sort(desc)
  put('ranking',list.length?bars(list,usd):'No matching sales. Try resetting the filters.')
  current=g.map(r=>[r.c,r.p,r.b,r.l,r.y]);table()
