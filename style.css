@@ -795,3 +795,33 @@ h1 {
     font-size: 13px;
   }
 }
+
+/* Match each analysis link to its answer and chart in both themes. */
+#q1, #jump a[href="#q1"] { --day: #b42336; --night: #ff9298; }
+#q2, #jump a[href="#q2"] { --day: #a83c08; --night: #ffa270; }
+#q3, #jump a[href="#q3"] { --day: #825800; --night: #ffd360; }
+#q4, #jump a[href="#q4"] { --day: #476809; --night: #bce66b; }
+#q5, #jump a[href="#q5"] { --day: #087044; --night: #64e59f; }
+#q6, #jump a[href="#q6"] { --day: #006a71; --night: #5edbdf; }
+#q7, #jump a[href="#q7"] { --day: #065ba4; --night: #7ecaff; }
+#q8, #jump a[href="#q8"] { --day: #393fb2; --night: #a4b1ff; }
+#q9, #jump a[href="#q9"] { --day: #742bb9; --night: #d3a2ff; }
+#q10, #jump a[href="#q10"] { --day: #a21b72; --night: #ff94cb; }
+#questionsList section, #jump a {
+  --accent: var(--day);
+  --bar: color-mix(in srgb, var(--accent) 41%, var(--card));
+}
+.dark #questionsList section, .dark #jump a {
+  --accent: var(--night);
+}
+#questionsList section {
+  background: linear-gradient(90deg, var(--accent), var(--night)) top / 100% 5px no-repeat, var(--card);
+}
+#questionsList section p {
+  background: color-mix(in srgb, var(--accent) 8%, var(--card));
+  border-left: 4px solid var(--accent);
+}
+#questionsList em {
+  background: var(--accent);
+  color: var(--card);
+}
