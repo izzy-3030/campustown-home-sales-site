@@ -1,18 +1,5 @@
 # [College-Town Home Sales - 2026]
 
-## Start here (delete this section before you submit)
-
-This repository is your starting point for the Home Sales case. It already holds the dataset, its description sheet, project instructions for your AI coding agent, and outlines of the README and agent log that the case asks for.
-
-1. **Turn on GitHub Pages.** In this repository, open **Settings**, then **Pages**. Under "Build and deployment," set **Source** to **GitHub Actions**. GitHub may suggest workflows to add. Skip them: this repository already has one, `.github/workflows/pages.yml`.
-2. **Publish for the first time.** Open the **Actions** tab, choose **Publish site to GitHub Pages** in the sidebar, click **Run workflow**, then click **Run workflow** again to confirm. If the tab already shows a failed run from when you created the repository, that's expected: Pages wasn't turned on yet. When the new run shows a green check, your site is at `https://your-username.github.io/your-repo-name/`. It shows a placeholder page until you replace `index.html`.
-
-    From then on, every push to the main branch publishes the site within a few minutes. If the live site doesn't show a change, open the **Actions** tab. A red X means the publish failed, and the run's log says why.
-3. **Open the repository in your AI coding agent.** Its project instructions are in `AGENTS.md`. If your agent reads its instructions from a file with a different name, check its documentation and copy `AGENTS.md` to that name. Add to the instructions as you learn what your agent needs.
-4. **Read `docs/data_description_sheet.md`** before you ask the agent for any analysis.
-5. **Build in small steps,** as the setup guide describes. Add an entry to `AGENT_LOG.md` each time you work with the agent.
-6. **Fill in every section below** before you submit.
-
 | Path | What it is |
 |---|---|
 | `index.html` | A placeholder page. Replace it with your site. |
@@ -28,24 +15,36 @@ Don't edit any of the five dataset files. Your site needs only the CSV file. The
 
 ## What this site is for
 
-_Replace this line with your site's question and audience, or a short description of the site._
+CollegeTown Insights is an interactive website that explores housing markets across U.S. college towns. It allows users to compare home prices, distance from campus, days on the market, and other housing trends. The site is designed for students, families, potential homebuyers, and anyone interested in understanding housing affordability near universities.
 
 ## Live site
 
-https://your-username.github.io/your-repo-name/
+https://izzy-3030.github.io/campustown-home-sales-site/
 
 ## Data notes
 
-_Replace this line. Say which rows you left out and why, and how each figure on the site is defined. "Five things that will bite you" in the description sheet lists the problems to cover._
+The website uses the College-Town Home Sales dataset collected in March 2026. Several steps were taken to make the results more accurate and meaningful.
 
-## Tools we used
+- **Sale prices:** Most analyses include homes priced between $10,000 and $5,000,000 to reduce the impact of extreme values. Questions 2, 9, and the first ranking in Question 3 include all prices.
+- **Days on market:** Calculated from the listing date to the contract date. Sales missing either date are excluded from this calculation. Same-day contracts count as zero days.
+- **Duplicate addresses:** Sales with the same street address are kept because they may represent different units. Each listing ID represents a separate sale.
+- **Home types:** Home type classifications are avoided because some properties are incorrectly labeled.
+- **Unrealistic values:** Price per square foot is avoided because some properties report zero living area. Extreme and unreliable property characteristics are avoided in comparisons.
+- **Median sale price:** The middle sale price when prices are arranged from lowest to highest.
+- **Mean sale price:** The total sale price divided by the number of sales.
+- **Distance from campus:** The straight-line distance in miles between a property and its assigned campus landmark.
+- **Tax burden:** Total annual property taxes divided by total sale prices, including only positive taxes below 10% of the sale price.
+- **Sales by year and month:** Based on closing dates. Some years have incomplete data because collection ended in March 2026.
 
-_Replace this line with your AI coding agent or agents, and any libraries and other tools you used._
+## Tools I used
+
+- I used ChatGPT Codex Cloud, Astra Light 6.3 to create and build the website, analyze the data, and refine the design.
+- CSS was used for styling, colors, and responsive layouts. JavaScript for interactive charts, filters, maps, and calculations.
+- SQLite was used to verify calculations.
+- GitHub was used for version control.
+- GitHub Pages was used for publishing the website.
 
 ## Citation
 
 College-town home sales dataset, version 1.0 (2026). University of Illinois-Deloitte Foundation Center for Business Emerging Technologies. Data collected March 2026.
 
-## Who did what
-
-_For teams: replace this line with each member's name and what they did. If you worked alone, delete this section._
